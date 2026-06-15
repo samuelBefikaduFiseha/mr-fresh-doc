@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr Fresh - Restaurant Management System Proposal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+            color: white;
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+        }
+
+        .logo-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: #0f766e;
+        }
+
+        .brand-name {
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: white;
+        }
+
+        .tagline {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .company-info {
+            text-align: right;
+            font-size: 13px;
+            opacity: 0.85;
+            line-height: 1.8;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .header-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        /* Pain Points & Solutions */
+        .pain-solution {
+            padding: 48px 40px;
+            background: #f8fafc;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 32px;
+            color: #0f172a;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .comparison-card.negative {
+            border-left: 4px solid #ef4444;
+        }
+
+        .comparison-card.positive {
+            border-left: 4px solid #0f766e;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .card-header .icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .negative .card-header .icon {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .positive .card-header .icon {
+            background: #f0fdfa;
+            color: #0f766e;
+        }
+
+        .card-list {
+            list-style: none;
+        }
+
+        .card-list li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .card-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .negative .card-list li::before {
+            background: #ef4444;
+        }
+
+        .positive .card-list li::before {
+            background: #0f766e;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 48px 40px;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .feature-item:hover {
+            background: #f0fdfa;
+            transform: translateY(-2px);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: #0f766e;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .feature-text p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Workflow Section */
+        .workflow-section {
+            padding: 48px 40px;
+            background: linear-gradient(180deg, #f8fafc 0%, white 100%);
+        }
+
+        .workflow-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: #0f172a;
+        }
+
+        .workflow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #0f766e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            flex-shrink: 0;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(15,118,110,0.3);
+        }
+
+        .step-content {
+            flex: 1;
+            background: white;
+            padding: 20px 24px;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-content h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .step-content p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .step-connector {
+            width: 2px;
+            height: 24px;
+            background: #cbd5e1;
+            margin-left: 23px;
+        }
+
+        /* Roles & Hardware Section */
+        .roles-section {
+            padding: 48px 40px;
+            background: white;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .role-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .role-card:hover {
+            border-color: #0f766e;
+            transform: translateY(-2px);
+        }
+
+        .role-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .role-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .role-admin { background: #fef3c7; }
+        .role-cashier { background: #dbeafe; }
+        .role-waiter { background: #d1fae5; }
+        .role-chef { background: #fee2e2; }
+
+        .role-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: #0f172a;
+        }
+
+        .role-device {
+            font-size: 12px;
+            color: #0f766e;
+            font-weight: 600;
+            background: #f0fdfa;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .role-tasks {
+            list-style: none;
+        }
+
+        .role-tasks li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .role-tasks li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #0f766e;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 48px 40px;
+            background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+            color: white;
+        }
+
+        .pricing-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .pricing-subtitle {
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-size: 15px;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            color: #1e293b;
+            text-align: center;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #fbbf24;
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fbbf24;
+            color: #78350f;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .pricing-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        .pricing-card .price {
+            font-size: 42px;
+            font-weight: 900;
+            color: #0f766e;
+            margin: 16px 0;
+        }
+
+        .pricing-card .price span {
+            font-size: 16px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .pricing-card .price-note {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            font-size: 14px;
+            color: #475569;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #0f766e;
+            font-weight: 700;
+        }
+
+        /* System Specs */
+        .specs-section {
+            padding: 48px 40px;
+            background: white;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .spec-item {
+            text-align: center;
+            padding: 24px 16px;
+            background: #f8fafc;
+            border-radius: 16px;
+        }
+
+        .spec-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .spec-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f766e;
+            margin-bottom: 4px;
+        }
+
+        .spec-label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 48px 40px;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-text {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 24px 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            background: #f8fafc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .comparison-grid,
+            .features-grid,
+            .roles-grid,
+            .pricing-cards,
+            .specs-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .company-info {
+                text-align: center;
+            }
+
+            .header-title {
+                font-size: 22px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: white; }
+            .page { box-shadow: none; margin: 0; max-width: 100%; }
+            .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .pricing-section { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .cta-section { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-name">Mr Fresh</div>
+                        <div class="tagline">Smart Restaurant Management System</div>
+                    </div>
+                </div>
+                <div class="company-info">
+                    <div><strong>Coreclave</strong></div>
+                    <div>Arada Sub City, Addis Ababa, Ethiopia</div>
+                    <div>coreclave.com</div>
+                </div>
+            </div>
+            <div class="header-title">Still running your restaurant on paper?</div>
+            <div class="header-subtitle">Mr Fresh gives you complete control over orders, kitchen, payments, staff, and reports — all from one unified system.</div>
+        </div>
+
+        <!-- Pain Points vs Solutions -->
+        <div class="pain-solution">
+            <div class="section-title">Why Mr Fresh?</div>
+            <div class="comparison-grid">
+                <div class="comparison-card negative">
+                    <div class="card-header">
+                        <div class="icon">✕</div>
+                        <span>Without Mr Fresh</span>
+                    </div>
+                    <ul class="card-list">
+                        <li>Orders get lost between waiters and kitchen</li>
+                        <li>No way to track who took which order</li>
+                        <li>Fake mobile payment screenshots accepted</li>
+                        <li>Kitchen has no visibility on order queue</li>
+                        <li>Manual receipt printing and cash handling errors</li>
+                        <li>Must be physically present to monitor operations</li>
+                    </ul>
+                </div>
+                <div class="comparison-card positive">
+                    <div class="card-header">
+                        <div class="icon">✓</div>
+                        <span>With Mr Fresh</span>
+                    </div>
+                    <ul class="card-list">
+                        <li>Seamless order flow: Waiter → Kitchen → Cashier</li>
+                        <li>Every order linked to a specific staff member</li>
+                        <li>Mobile payment screenshots verified instantly</li>
+                        <li>Kitchen display shows real-time order status</li>
+                        <li>Automated receipt generation and payment approval</li>
+                        <li>Full control and reports from your phone or computer</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Features -->
+        <div class="features-section">
+            <div class="section-title">What Mr Fresh Manages</div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">📋</div>
+                    <div class="feature-text">
+                        <h4>Table & Order Management</h4>
+                        <p>Waiters place orders by table, track status, and manage floor operations</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🍳</div>
+                    <div class="feature-text">
+                        <h4>Kitchen Display System</h4>
+                        <p>Real-time order queue on tablets with touch-ready interface for chefs</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💳</div>
+                    <div class="feature-text">
+                        <h4>POS & Payment Verification</h4>
+                        <p>Cashier prints receipts, verifies mobile payment screenshots, approves transactions</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🧾</div>
+                    <div class="feature-text">
+                        <h4>Counter Orders</h4>
+                        <p>Quick order placement for walk-in customers at the counter</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👤</div>
+                    <div class="feature-text">
+                        <h4>Role-Based Access</h4>
+                        <p>4 distinct roles: Admin, Cashier, Waiter, and Chef with tailored permissions</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text">
+                        <h4>Reports & Analytics</h4>
+                        <p>Admin generates sales, staff, and operational reports anytime</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-text">
+                        <h4>Mobile & Tablet Support</h4>
+                        <p>Flexible device options — phones, tablets, or desktops for every role</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🖨️</div>
+                    <div class="feature-text">
+                        <h4>Receipt Printing</h4>
+                        <p>Integrated POS printer support for cashier operations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workflow -->
+        <div class="workflow-section">
+            <div class="workflow-title">Order Workflow</div>
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>🍽️ Waiter Takes Order</h4>
+                        <p>Waiter places order for the table using a mobile phone or tablet. Order is instantly sent to the kitchen display.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>👨‍🍳 Kitchen Prepares</h4>
+                        <p>Chef receives the order on the kitchen tablet, prepares the meal, and marks it as ready when done.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>🍽️ Waiter Serves</h4>
+                        <p>Waiter is notified that the order is ready, picks it up from the kitchen, and serves it to the customer.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>🧾 Cashier Prints Receipt</h4>
+                        <p>Cashier generates and prints the receipt from the POS system. For mobile payments, the customer provides a screenshot.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="workflow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>💰 Waiter Collects & Sends for Approval</h4>
+                        <p>Waiter collects payment (cash or mobile), attaches the mobile payment screenshot, and sends it to the cashier for approval.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="workflow-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4>✅ Cashier Approves</h4>
+                        <p>Cashier verifies the payment screenshot and approves the transaction. Order is marked as complete.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roles & Hardware -->
+        <div class="roles-section">
+            <div class="section-title">User Roles & Recommended Devices</div>
+            <div class="roles-grid">
+                <div class="role-card">
+                    <div class="role-header">
+                        <div class="role-avatar role-admin">👑</div>
+                        <div>
+                            <div class="role-name">Admin</div>
+                            <div class="role-device">💻 Computer or 📱 Phone</div>
+                        </div>
+                    </div>
+                    <ul class="role-tasks">
+                        <li>Manage staff accounts and roles</li>
+                        <li>Create and update menu items</li>
+                        <li>Generate sales and operational reports</li>
+                        <li>Monitor all business activities</li>
+                        <li>Configure system settings</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <div class="role-header">
+                        <div class="role-avatar role-cashier">💳</div>
+                        <div>
+                            <div class="role-name">Cashier</div>
+                            <div class="role-device">💻 1 Computer + 🖨️ POS Printer</div>
+                        </div>
+                    </div>
+                    <ul class="role-tasks">
+                        <li>Print customer receipts</li>
+                        <li>Verify mobile payment screenshots</li>
+                        <li>Approve payment transactions</li>
+                        <li>Handle counter orders</li>
+                        <li>Manage daily cash flow</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <div class="role-header">
+                        <div class="role-avatar role-waiter">🍽️</div>
+                        <div>
+                            <div class="role-name">Waiter</div>
+                            <div class="role-device">📱 Mobile Phone or 📱 Tablet</div>
+                        </div>
+                    </div>
+                    <ul class="role-tasks">
+                        <li>Place orders by table</li>
+                        <li>Track order status in real-time</li>
+                        <li>Pick up and serve ready orders</li>
+                        <li>Collect payments from customers</li>
+                        <li>Send payment screenshots for approval</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <div class="role-header">
+                        <div class="role-avatar role-chef">👨‍🍳</div>
+                        <div>
+                            <div class="role-name">Chef</div>
+                            <div class="role-device">📱 Tablet with Touch Display</div>
+                        </div>
+                    </div>
+                    <ul class="role-tasks">
+                        <li>View incoming orders in real-time</li>
+                        <li>Manage kitchen queue</li>
+                        <li>Mark orders as ready</li>
+                        <li>Track preparation status</li>
+                        <li>Communicate with waiters</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Specs -->
+        <div class="specs-section">
+            <div class="section-title">System at a Glance</div>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <div class="spec-icon">👥</div>
+                    <div class="spec-value">4</div>
+                    <div class="spec-label">User Roles</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">💻</div>
+                    <div class="spec-value">4</div>
+                    <div class="spec-label">Devices Supported</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">🖨️</div>
+                    <div class="spec-value">1</div>
+                    <div class="spec-label">POS Printer</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">☁️</div>
+                    <div class="spec-value">100%</div>
+                    <div class="spec-label">Cloud Based</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="pricing-section">
+            <div class="pricing-title">Choose Your Plan</div>
+            <div class="pricing-subtitle">Two flexible options to get started with Mr Fresh</div>
+            <div class="pricing-cards">
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">BEST VALUE</div>
+                    <h3>One-Time Purchase</h3>
+                    <div class="price">100,000 <span>ETB</span></div>
+                    <div class="price-note">Pay once, own forever. No monthly fees.</div>
+                    <ul class="pricing-features">
+                        <li>Full system access for all 4 roles</li>
+                        <li>Unlimited orders & transactions</li>
+                        <li>All features included</li>
+                        <li>4 device licenses</li>
+                        <li>1 POS printer integration</li>
+                        <li>Cloud backup & data security</li>
+                        <li>Free setup & training</li>
+                        <li>6 months priority support</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <h3>Monthly Subscription</h3>
+                    <div class="price">1,450 <span>ETB/mo</span></div>
+                    <div class="price-note">20,000 ETB advance payment required</div>
+                    <ul class="pricing-features">
+                        <li>Full system access for all 4 roles</li>
+                        <li>Unlimited orders & transactions</li>
+                        <li>All features included</li>
+                        <li>4 device licenses</li>
+                        <li>1 POS printer integration</li>
+                        <li>Cloud backup & data security</li>
+                        <li>Free setup & training</li>
+                        <li>Ongoing standard support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <div class="cta-title">Ready to modernize your restaurant?</div>
+            <div class="cta-text">Book a free demo and see Mr Fresh in action at your business. We'll show you how the complete order-to-payment workflow works live.</div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-label">Call Us</div>
+                    <div class="contact-value">+251 (996) 995-878</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">hello@coreclave.com</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🌐</div>
+                    <div class="contact-label">Website</div>
+                    <div class="contact-value">coreclave.com</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 Coreclave. All rights reserved. Mr Fresh is a product of Coreclave.<br>
+            Transforming ideas into powerful software solutions. We build the future, one line of code at a time.
+        </div>
+    </div>
+</body>
+</html>
